@@ -17,7 +17,7 @@ End-to-end Supply Chain Management portfolio project built with **Excel, SQL (SQ
 ### 3. All 254 Parts — Live Inventory Status
 ![All 254 Parts Live Status](/page3_parts_status.png)
 
-> **Download Power BI Report:** [`SCM_Control_Tower.pbix`](SCM_Control_Tower.pbix) (or open the PBIP source in `SCM_PowerBI_Package/SCM_Control_Tower.pbip`)
+> **Download Power BI Report:** [`SCM_Control_Tower.pbix`](SCM_Control_Tower.pbix) (or open the PBIP source in `/SCM_Control_Tower.pbip`)
 
 ---
 
