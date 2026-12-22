@@ -2,7 +2,9 @@
 
 End-to-end Supply Chain Management portfolio project built with **Excel, SQL (SQLite), Python (Pandas, NumPy, Matplotlib, Scikit-learn), and Power BI**. Tracks **254 stamping parts**, **43 assemblies**, **7 vehicle models**, and **8 Tier-1 suppliers** against **15-day RM** and **3-day FG** coverage norms.
 
----
+# Source Excel Tracker (`RM_Tracker.xlsx`)
+
+> **Download / View Excel File:** [`RM_Tracker.xlsx`](RM_Tracker.xlsx) *(Click the link, then click **Download raw file** on GitHub to open in Excel)*
 
 ## Power BI Executive Dashboard Preview
 
