@@ -1,0 +1,96 @@
+table _Measures
+	lineageTag: c3894f24-3cfe-539e-b02f-91697a33f4da
+
+	measure 'RM Expedite Qty (MT)' = SUM(tbl_Fact_All_Parts[Expedite_RM_Qty_MT])
+		formatString: 0.00 "MT"
+		lineageTag: 167c14ce-3b32-5c17-8310-ba215d44d630
+
+	measure 'RM Expedite Qty (kg)' = SUM(tbl_Fact_All_Parts[Expedite_RM_Qty_kg])
+		formatString: #,##0 "kg"
+		lineageTag: 33f7abf5-e450-5386-aa8c-c968db581c34
+
+	measure 'Total Assemblies' = COUNTROWS(tbl_Fact_Line_Coverage)
+		formatString: #,##0
+		lineageTag: c43b0e10-885d-5deb-abae-221c481efb8f
+
+	measure 'Assemblies At Risk' =
+			CALCULATE(
+			    COUNTROWS(tbl_Fact_Line_Coverage),
+			    tbl_Fact_Line_Coverage[Is_Assembly_At_Risk] = "At Risk"
+			)
+		formatString: #,##0
+		lineageTag: ddd587b6-d1db-5d5d-a6aa-fc76a478d507
+
+	measure 'Assemblies At Risk %' = DIVIDE([Assemblies At Risk], [Total Assemblies], 0)
+		formatString: 0.0%
+		lineageTag: c50a4f4e-ea5d-5e8c-b76f-575004b7a271
+
+	measure 'Assemblies Stopping <= 7d' =
+			CALCULATE(
+			    COUNTROWS(tbl_Fact_Line_Coverage),
+			    tbl_Fact_Line_Coverage[Line_Coverage_Days] <= 7
+			)
+		formatString: #,##0
+		lineageTag: 7f35ee6a-5ef9-5888-8dc8-118bb18e4b8e
+
+	measure 'Total Parts' = COUNTROWS(tbl_Fact_All_Parts)
+		formatString: #,##0
+		lineageTag: 3634f856-fc20-5cc4-b481-2287e93da3b4
+
+	measure 'Parts At Risk' =
+			CALCULATE(
+			    COUNTROWS(tbl_Fact_All_Parts),
+			    tbl_Fact_All_Parts[Current_Part_Status] <> "Healthy"
+			)
+		formatString: #,##0
+		lineageTag: 44667f6d-5a47-5b64-b03a-8cfc69643bd2
+
+	measure 'Shared Parts At Risk' =
+			CALCULATE(
+			    COUNTROWS(tbl_Fact_All_Parts),
+			    tbl_Fact_All_Parts[Part_Type] = "Shared (2 Assemblies)",
+			    tbl_Fact_All_Parts[Current_Part_Status] <> "Healthy"
+			)
+		formatString: #,##0
+		lineageTag: df21ee43-c1c3-5acb-94b2-b44ec30fad27
+
+	measure 'Min Line Coverage (Days)' = MIN(tbl_Fact_Line_Coverage[Line_Coverage_Days])
+		formatString: 0.0 "d"
+		lineageTag: 43787237-4ab1-5a33-92ca-452c0ab44d37
+
+	measure 'Avg Line Coverage (Days)' = AVERAGE(tbl_Fact_Line_Coverage[Line_Coverage_Days])
+		formatString: 0.0 "d"
+		lineageTag: ec56ac98-3100-50b1-9a07-8aaf102bee33
+
+	measure 'Avg RM Coverage (Days)' = AVERAGE(tbl_Fact_All_Parts[RM_Coverage_Days])
+		formatString: 0.0 "d"
+		lineageTag: 498770de-131c-5c91-abbe-5f72ab5c402c
+
+	measure 'Avg FG Coverage (Days)' = AVERAGE(tbl_Fact_All_Parts[FG_Coverage_Days])
+		formatString: 0.0 "d"
+		lineageTag: 995f66c8-e222-5c83-a1a3-269f5ad28779
+
+	measure 'Line Cover RAG Color' =
+			VAR DaysLeft = [Min Line Coverage (Days)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    DaysLeft <= 3, "#D92D20",
+			    DaysLeft <= 7, "#F79009",
+			    DaysLeft <= 15, "#2B6CB0",  -- Steel Blue: Watchlist (8-15 days)
+			    "#12B76A"
+			)
+		lineageTag: 15f16ff3-b3df-54ee-8374-503f392ed093
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 1f6b34de-0809-447c-8108-79849ae91d70
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 0)
+

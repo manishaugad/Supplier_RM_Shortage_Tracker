@@ -1,0 +1,39 @@
+table tbl_Dim_Model
+	lineageTag: e64fa6b5-f1b4-5b8b-b2b4-55765c946fd3
+
+	column Model
+		dataType: string
+		lineageTag: 65a0b181-9bf1-5233-92bd-0c6cb9e84ded
+		summarizeBy: none
+		sourceColumn: Model
+
+	column Daily_Vehicle_Req
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 258c4b77-d0bf-5c3e-a64d-6cba2cf00865
+		summarizeBy: none
+		sourceColumn: Daily_Vehicle_Req
+
+	column Monthly_Vehicle_Req
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7c6d6ed9-c7a8-5ff2-90bc-47ddfaf123fa
+		summarizeBy: none
+		sourceColumn: Monthly_Vehicle_Req
+
+	column Working_Days_Month
+		dataType: int64
+		formatString: 0
+		lineageTag: d48ae1ae-6b3c-599b-a75f-5bedfd1e8f3b
+		summarizeBy: none
+		sourceColumn: Working_Days_Month
+
+	partition tbl_Dim_Model = m
+		mode: import
+		source =
+				let
+				    Data = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZYtBCsAgDAT/kvMSTGqjPqDQS0/2Jv7/G1VbUOgeFnaYLYVyIGhkhzBaraLQKQ36Nm30C/NGGIqbYt7/7FBCf4mb3zsRjD3EWrs19hmXJwRWSAwsaUlM3agP", BinaryEncoding.Base64), Compression.Deflate), 65001), {"Model", "Daily_Vehicle_Req", "Monthly_Vehicle_Req", "Working_Days_Month"}),
+				    Typed = Table.TransformColumnTypes(Data, {{"Model", type text}, {"Daily_Vehicle_Req", type number}, {"Monthly_Vehicle_Req", type number}, {"Working_Days_Month", Int64.Type}}, "en-US")
+				in
+				    Typed
+
